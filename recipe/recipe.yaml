@@ -1,15 +1,17 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json
 schema_version: 1
 
 context:
+  name: nbqa
   version: "1.10.0"
 
 package:
-  name: nbqa
+  name: ${{ name|lower }}
   version: ${{ version }}
 
 source:
-  - url: https://files.pythonhosted.org/packages/source/n/nbqa/nbqa-${{ version }}.tar.gz
-    sha256: c39a6213ac98a3f2b298d81eef85337e6de7591b265d8f8585a52df5b09323a8
+  url: https://files.pythonhosted.org/packages/source/n/nbqa/nbqa-${{ version }}.tar.gz
+  sha256: c39a6213ac98a3f2b298d81eef85337e6de7591b265d8f8585a52df5b09323a8
 
 build:
   number: 0
@@ -38,7 +40,10 @@ tests:
       pip_check: true
       python_version:
         - ${{ python_min }}.*
-        - '*'
+        - "*"
+  - requirements:
+      run:
+        - pip
     script:
       - nbqa --help
 
@@ -47,7 +52,6 @@ about:
   license: MIT
   license_file: LICENSE
   homepage: https://github.com/nbQA-dev/nbQA
-  repository: https://github.com/nbQA-dev/nbQA
 
 extra:
   recipe-maintainers:
